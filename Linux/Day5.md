@@ -1,0 +1,26 @@
+- A process is an instance of a program that is currently executing.
+- Every process running in Linux has a unique Process ID, commonly called a PID. and parent process id PPID
+- Cmd: echo $$          #to print current shell's process id
+- Find information about a particular PID   eg: ps -p 1200
+- Cmd: ps      #Displays processes associated with your current terminal session.
+       ps aux  #Displays a detailed snapshot of processes across the system.  or can use(ps -ef)
+- To inspect a specific process:  eg: ps -p 1200,ps -o pid,ppid,cmd -p 1200
+- Creating process in linux:At a high level, Linux uses system calls to create and execute processes.
+    - fork():Creates a child process based on the calling process.
+    - exec():Replaces the current process's program with another program
+- Process:
+    - Foreground process
+        - eg: sleep 300 
+        - To interrupt press Ctrl+C This normally sends the SIGINT signal to the foreground process.The process can handle or ignore this signal, so termination is not guaranteed.
+    - Background process
+        - eg: sleep 300 &
+- Cmd: jobs     # Displays background and suspended jobs associated with your current shell.
+- Cmd: eg: bg %1    #The bg command resumes a stopped job in the background.
+- Cmd: eg: fg %1     #The fg command brings a background or suspended job into the foreground.
+- Cmd: top           top command provides continuous updated view of running processes & system resource 
+- Cmd: htop        #an interactive process-monitoring tool with a more user-friendly interface than top.
+- Cmd: kil pid #to terminate a process   #it sends a SIGTERM signal
+- Cmd: pkill sleep   #Instead of identifying a PID manually, you can terminate processes by name or matching criteria.
+- SIGTERM(signal 15) requests a process to terminate a process can terminate or handle this signal
+- SIGKILL(signal 9) eg: kill -9 pid   #forcibly terminating a process
+    
