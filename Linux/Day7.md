@@ -1,0 +1,16 @@
+- A package is a collection of files bundled together for installing and managing software.
+- A package generally contains the software files and metadata needed for installation.
+- On Ubuntu, the commonly used package format is: .deb
+- A package manager is software that helps you install, update, configure and remove software packages.
+    - APT — Advanced Package Tool. ---> higher level management tool
+    - dpkg — Debian package management tool. --> lower level management tool
+    - unlike dpkg APT handles the missing dependencies automatically
+- A repository is a software storage location containing packages and related metadata.
+- Cmd: apt update   This downloads the latest package information from configured repositories.It does not upgrade your installed softwares
+- Cmd: apt upgrade   This upgrades installed packages to newer available versions, based on the package information already retrieved.
+- Cmd: sudo apt install package_name    to isntall a package
+- Verify installation of a package: dpkg -l nginx
+- Inspect a package's detail: apt show nginx   || dpkg -s nginx
+- Removing a package:
+    - Cmd: apt remove   This removes the package's installed program files but generally preserves its system-wide configuration files. unlike   Cmd: apt purge
+    - Cmd: apt autoremove    To remove those things that you needed as dependencies but now the package that needed that itself is remove
