@@ -1,0 +1,12 @@
+- service: A service is a program that runs in the background to provide functionality to other programs or users.
+- A process is an executing instance of a program.
+- A service is a background system function managed by the operating system or service manager.A service usually has one or more associated processes.
+- systemd is a system and service manager used by many Linux distributions, including Ubuntu.It is responsible for managing various system components.Think of systemd as a manager responsible for coordinating system services.
+- systemctl is the command-line tool used to interact with systemd. eg: sudo systemctl start nginx
+    - sudo systemctl start nginx  (same for stop,restart)
+    - systemctl status nignx: service active or not,Whether it has failed,main PID,Recent log messages.How long it has been running.
+    - sudo systemctl enable nginx       configures nginx to start automatically during system boot
+    - sudo systemctl disable nginx      removes it's automatic start configuration but it doesn't stop the currently running service
+    - systemctl is-active nginx  (same for enabled)
+    - Combining both enable and start together:   sudo systemctl enable --now nginx
+- systemd is running with pid=1 always check if is running ps -p 1 
